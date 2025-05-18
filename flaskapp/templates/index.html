@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<h1 class="display-4">Dashboard</h1>
+<p>The number of guests on the slopes or in the lodge will be updated here as people check in and out.</p>
+<div class = "container">
+    <div class = "row">
+        <div class = "col-md-6">
+            <div class="card mb-3" style="max-width: 540px;">
+                <div class="row g-0">
+                  <div class="col-md-4">
+                    <img src="{{url_for('static', filename='images/ski-city-images/ski-slope.jpg')}}" class="img-fluid rounded-start" alt="picture of a ski slope">
+                  </div>
+                  <div class="col-md-8">
+                    <div class="card-body">
+                      <h5 class="card-title">On the slopes</h5>
+                      <p class="card-text">{{counts[1]['count_people']}} {{'person' if counts[1]['count_people'] == 1 else 'people' }}</p>
+                    </div>
+                  </div>
+                </div>
+            </div>
+        </div>
+        <div class = "col-md-6">
+            <div class="card mb-3" style="max-width: 540px;">
+                <div class="row g-0">
+                  <div class="col-md-4">
+                    <img src="{{url_for('static', filename = 'images/ski-city-images/hot-chocolate.jpg')}}" class="img-fluid rounded-start" alt="picture of hot chocolate">
+                  </div>
+                  <div class="col-md-8">
+                    <div class="card-body">
+                      <h5 class="card-title">In the lodge</h5>
+                      <p class="card-text">{{counts[0]['count_people']}} {{'person' if counts[0]['count_people'] == 1 else 'people' }}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+        </div>
+    </div>
+    <hr>
+    <h2>Equipment Availability</h2>
+    <p class = "--bs-secondary-color"><small>This displays what equipment is currently checked out. Keep an eye on this to find "hotspots" where some sizes of equipment are borrowed more frequently than others.</small></p>
+    <table class = "table table-hover">
+      <thead>
+        <tr>
+          <th class = "col-7">Boot Sizes</th>
+          <th class = "col-5"># Available</th>
+        </tr>
+      </thead>
+      {% for boot in boots %}
+        {% if boot['quantity'] != boot['max_quantity'] %}
+          <tr>
+            <td>{{boot['name']}} US</td>
+            <td>{{boot['quantity']}} / {{boot['max_quantity']}}</td>
+          </tr>
+        {% endif %}
+      {% endfor %}
+    </table><br>
+    <table class = "table table-hover">
+      <thead>
+        <tr>
+          <th class = "col-7">Ski Lengths</th>
+          <th class = "col-5"></th>
+        </tr>
+      </thead>
+      {% for ski in skis %}
+      {% if ski['quantity'] != ski['max_quantity'] %}
+        <tr>
+          <td>{{ski['name']}} cm</td>
+          <td>{{ski['quantity']}} / {{ski['max_quantity']}}</td>
+        </tr>
+      {% endif %}
+    {% endfor %}
+    </table><br>
+    <table class = "table table-hover">
+      <thead>
+        <tr>
+          <th class = "col-7">Pole Heights</th>
+          <th class = "col-5"></th>
+        </tr>
+      </thead>
+      {% for pole in poles %}
+      {% if pole['quantity'] != pole['max_quantity'] %}
+        <tr>
+          <td>{{pole['name']}}"</td>
+          <td>{{pole['quantity']}} / {{pole['max_quantity']}}</td>
+        </tr>
+      {% endif %}
+    {% endfor %}
+    </table>
+</div>
+{% endblock %}

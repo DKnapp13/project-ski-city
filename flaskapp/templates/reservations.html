@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block title %}Reservations{% endblock %}
+
+{% block content %}
+<h1 class = "display-4">Guest Reservations</h1>
+
+<p class="lead"><a href="{{url_for('render_index')}}">Home</a> > Guest Reservations</p>
+
+<hr>
+
+<div class = "container">
+    <div class = "row">
+        <div class = "col-6"> 
+            <h2>Check In</h2>
+            <p class = "--bs-secondary-color">Guests who may be checking in with us or who are renting equipment.</p>
+            <table class = "table">
+            <tbody>
+            {% for person in people %}
+                {% if not person['location'] %}
+                    <tr>
+                        <td><strong>{{person['name']}}</strong></td>
+                        <td><a class="btn btn-primary" aria-controls="offcanvasExample{{person['id']}}" role="button" data-bs-toggle="offcanvas" href="#offcanvasExample{{person['id']}}">Check-in <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16">
+                          <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"/>
+                        </svg></a></td>
+                    </tr>
+                    <div class="offcanvas offcanvas-bottom" tabindex="-1" id="offcanvasExample{{person['id']}}" aria-labelledby="offcanvasExampleLabel{{person['id']}}">
+                        <div class="offcanvas-header">
+                          <h5 class="offcanvas-title" id="offcanvasExampleLabel{{person['id']}}">{{person['name']}}: checking in</h5>
+                          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                        </div>
+                        <div class="offcanvas-body">
+                          <form action="{{url_for('display_reservations', pid = person['id'])}}" method = "POST">
+                            <div class = "row">
+                              <div class = "col-3">
+                                <div class="form-check">
+                                  <input class="form-check-input" type="radio" value="Lift Ticket" name="location" id="lift" checked>
+                                  <label class="form-check-label" for="lift">
+                                    Lift Ticket
+                                  </label>
+                                </div>
+                                <div class="form-check">
+                                  <input class="form-check-input" type="radio" value = "Lodge Pass" name="location" id="lodge">
+                                  <label class="form-check-label" for="lodge">
+                                    Lodge Pass Only (<em>Unlimited Hot Chocolate!</em>)
+                                  </label>
+                                </div>
+                                <div class="form-check">
+                                  <input class="form-check-input" type="checkbox" name = "equipment" value="renting" id="renting">
+                                  <label class="form-check-label" for="renting">
+                                    Renting Equipment?
+                                  </label>
+                                </div>
+                                <br><br>
+                                <button class="btn btn-primary" type = "submit"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person-fill-check" viewBox="0 0 16 16">
+                                  <path d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m1.679-4.493-1.335 2.226a.75.75 0 0 1-1.174.144l-.774-.773a.5.5 0 0 1 .708-.708l.547.548 1.17-1.951a.5.5 0 1 1 .858.514M11 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/>
+                                  <path d="M2 13c0 1 1 1 1 1h5.256A4.5 4.5 0 0 1 8 12.5a4.5 4.5 0 0 1 1.544-3.393Q8.844 9.002 8 9c-5 0-6 3-6 4"/>
+                                </svg> Finish Checking In</button>
+                              </div>
+                              <div class = "col-9">
+                                <div class = "form-floating">
+                                  <select class="form-select bg-light w-50" name = "boot" aria-label="Boot Size">
+                                    {% for i in range(6, 13) %}
+                                    {% if (i - 0.5) == person['shoeSize'] %}
+                                        <option value="{{i}}">size {{i}}</option>
+                                        <option value="{{i - 0.5}}" selected>size {{person['shoeSize']}}</option>
+                                    {% elif i == person['shoeSize'] %}
+                                        <option value="{{i - 0.5}}">size {{i - 0.5}}</option>
+                                        <option value="{{i}}" selected>size {{person['shoeSize']}}</option>
+                                    {% else %}
+                                        <option value="{{i - 0.5}}">size {{i - 0.5}}</option>
+                                        <option value="{{i}}">size {{i}}</option>
+                                    {% endif %}
+                                {% endfor %}
+                                {% for j in range(13, 17) %}
+                                    {% if j == person['shoeSize'] %}
+                                        <option value="{{j}}" selected>size {{person['shoeSize']}}</option>
+                                    {% else %}
+                                        <option value="{{j}}">size {{j}}</option>
+                                    {% endif %}
+                                {% endfor %}
+                                  </select>
+                                  <label>Boot Size</label>
+                                </div>
+                                <div class = "form-floating">
+                                  <select class="form-select bg-light w-50" name = "ski" aria-label="Ski Length">
+                                    {% for ski in skis %}
+                                      {% if ski == person['skiSize'] %}
+                                      <option selected value="{{ski}}">{{person['skiSize']}} cm</option>
+                                      {% else %}
+                                        <option value="{{ski}}">{{ski}} cm</option>
+                                      {% endif %}
+                                    {% endfor %}
+                                  </select>
+                                  <label>Ski Length</label>
+                                </div>
+                                <div class = "form-floating">
+                                  <select class="form-select bg-light w-50" name = "pole" aria-label="Pole Height">
+                                    {% for pole in poles %}
+                                      {% if pole == person['poleLength'] %}
+                                      <option selected value="{{pole}}">{{person['poleLength']}}"</option>
+                                      {% else %}
+                                        <option value="{{pole}}">{{pole}}"</option>
+                                      {% endif %}
+                                    {% endfor %}
+                                  </select>
+                                  <label>Pole Height</label>
+                                </div>
+                              </div>
+                            </div>
+                          </form>
+                        </div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+            </tbody>
+            </table>
+        </div>
+        <div class="col-6">
+            <h2>Check Out</h2>
+            <p class = "--bs-secondary-color">Guests who are currently checked-in and may need to return equipment.</p>
+            <table class = "table">
+                <tbody>
+                {% for person in people %}
+                    {% if person['location'] %}
+                        <tr>
+                            <td><strong>{{person['name']}}</strong></td>
+                            <td>{{person['location']}}</td>
+                            {% if person['boots'] %}
+                              <td>{{person['boots']}} US</td>
+                              <td>{{person['skis']}} cm</td>
+                              <td>{{person['poles']}}"</td>
+                            {% else %}
+                              <td></td>
+                              <td></td>
+                              <td></td>
+                            {% endif %}
+                            <td><a class="btn btn-primary" href="{{url_for('handle_checkout', pid = person['id'])}}"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-bar-left" viewBox="0 0 16 16">
+                              <path fill-rule="evenodd" d="M12.5 15a.5.5 0 0 1-.5-.5v-13a.5.5 0 0 1 1 0v13a.5.5 0 0 1-.5.5M10 8a.5.5 0 0 1-.5.5H3.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L3.707 7.5H9.5a.5.5 0 0 1 .5.5"/>
+                            </svg> Check out</a></td>
+                        </tr>
+                    {% endif %}
+                {% endfor %}
+                {% if isEmpty == True %}
+                    <p><em>No one is here.</em></p>
+                {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

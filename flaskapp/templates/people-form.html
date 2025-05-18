@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}New Person{% endblock %}
+
+{% block content %}
+<h1 class = "display-4">New Person</h1>
+<p class="lead"><a href="{{url_for('render_index')}}">Home</a> > <a href="{{url_for('display_people')}}">People</a> > New Person</p>
+
+
+<form action = "{{url_for('handle_new_people')}}" method = "post">
+    <div class = "row mt-5">
+        <div class = "col-md-3 mt-3">
+            <p><strong>Name</strong></p>
+        </div>
+        <div class = "col-md-8">
+            <div class = "form-floating">
+                <input required maxlength="75" class="form-control bg-light" placeholder="Name" name = "name">
+                <label>Name</label>
+            </div>
+        </div>
+    </div>
+
+    <div class = "row mt-5">
+        <div class = "col-md-3 mt-3">
+            <p><strong>Email</strong></p>
+        </div>
+        <div class = "col-md-8">
+            <div class="form-floating">
+                <input required maxlength="50" class="form-control bg-light" placeholder="Email" name = "email">
+                <label>Email</label>
+            </div>
+        </div>
+    </div>
+    <div class = "row mt-5">
+        <div class = "col-md-3 mt-3">
+            <p><strong>Height</strong></p>
+        </div>
+        <div class = "col-md-4">
+            <div class="form-floating">
+                <select name = "heightFeet" class="form-select bg-light" aria-label="Default select example">
+                    <option selected value = "">...</option>
+                    <option value="3">3 feet</option>
+                    <option value="4">4 feet</option>
+                    <option value="5">5 feet</option>
+                    <option value="6">6 feet</option>
+                    <option value="7">7 feet</option>
+                </select>
+                <label for="">Height (Feet)</label>
+            </div>
+        </div>
+        <div class = "col-md-4">
+            <div class="form-floating">
+                <select name = "heightInches" class="form-select bg-light" aria-label="Default select example">
+                    <option selected value="">...</option>
+                    <option value="0">0 inches</option>
+                    <option value="1">1 inches</option>
+                    <option value="2">2 inches</option>
+                    <option value="3">3 inches</option>
+                    <option value="4">4 inches</option>
+                    <option value="5">5 inches</option>
+                    <option value="6">6 inches</option>
+                    <option value="7">7 inches</option>
+                    <option value="8">8 inches</option>
+                    <option value="9">9 inches</option>
+                    <option value="10">10 inches</option>
+                    <option value="11">11 inches</option>
+                </select>
+                <label>Height (Inches)</label>
+            </div>
+        </div>
+    </div>
+    <div class = "row mt-5">
+        <div class = "col-md-3 mt-3">
+            <p><strong>Shoe Size (unisex)</strong></p>
+        </div>
+        <div class = "col-md-8">
+            <div class="form-floating">
+                <select name = "shoeSize" class="form-select bg-light" aria-label="Default select example">
+                    <option selected value="">...</option>
+                    <option value="5.5">size 5.5</option>
+                    <option value="6">size 6</option>
+                    <option value="6.5">size 6.5</option>
+                    <option value="7">size 7</option>
+                    <option value="7.5">size 7.5</option>
+                    <option value="8">size 8</option>
+                    <option value="8.5">size 8.5</option>
+                    <option value="9">size 9</option>
+                    <option value="9.5">size 9.5</option>
+                    <option value="10">size 10</option>
+                    <option value="10.5">size 10.5</option>
+                    <option value="11">size 11</option>
+                    <option value="11.5">size 11.5</option>
+                    <option value="12">size 12</option>
+                    <option value="13">size 13</option>
+                    <option value="14">size 14</option>
+                    <option value="15">size 15</option>
+                    <option value="16">size 16</option>
+                </select>
+                <label>Shoe Size?</label>
+            </div>
+        </div>
+    </div>
+
+    <div class = "row mt-5">
+        <div class = "col-md-3">
+            <a class="btn btn-secondary" href="{{url_for('display_people')}}" role="button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-backspace" viewBox="0 0 16 16">
+                <path d="M5.83 5.146a.5.5 0 0 0 0 .708L7.975 8l-2.147 2.146a.5.5 0 0 0 .707.708l2.147-2.147 2.146 2.147a.5.5 0 0 0 .707-.708L9.39 8l2.146-2.146a.5.5 0 0 0-.707-.708L8.683 7.293 6.536 5.146a.5.5 0 0 0-.707 0z"/>
+                <path d="M13.683 1a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7.08a2 2 0 0 1-1.519-.698L.241 8.65a1 1 0 0 1 0-1.302L5.084 1.7A2 2 0 0 1 6.603 1zm-7.08 1a1 1 0 0 0-.76.35L1 8l4.844 5.65a1 1 0 0 0 .759.35h7.08a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1z"/>
+              </svg> Discard Changes</a>
+        </div>
+        <div class = "col-md-3">
+        </div>
+        <div class = "col-md-6 text-end">
+            <button class="btn btn-primary w-25" type="submit"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-check-circle-fill" viewBox="0 0 16 16">
+                <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
+              </svg> Confirm</button>
+            <button class="btn btn-secondary w-25" type="reset"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-clockwise" viewBox="0 0 16 16">
+                <path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z"/>
+                <path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466"/>
+              </svg> Reset</button>
+        </div>
+    </div>
+</form>
+{% endblock %}

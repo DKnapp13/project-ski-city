@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}New Equipment{% endblock %}
+
+{% block content %}
+<h1 class = "display-4">New Equipment</h1>
+<p class="lead"><a href="{{url_for('render_index')}}">Home</a> > <a href="{{url_for('display_equipment')}}">Equipment</a> > New Equipment</p>
+
+<form action="{{url_for('handle_new_equipment')}}" method = "post">
+    <div class = "row mt-5">
+        <div class = "col-md-3 mt-3">
+            <p><strong>Name</strong></p>
+        </div>
+        <div class = "col-md-8">
+                <input required minlength="1" maxlength="75" type = "name" class="form-control" id = "Name" name = "name" placeholder="Name" >
+        </div>
+    </div>
+    
+    <div class = "row mt-5">
+        <div class = "col-md-3 mt-3">
+            <p><strong>Max Quantity</strong></p>
+        </div>
+        <div class = "col-md-8">
+                <input required type = "number" min = "1" name = "quantity" class = "form-control" id = "MaxQuantity" placeholder="Max Quantity">
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-3">
+        </div>
+        <div class="col-3">
+        </div>
+        <div class="col-6 text-end">
+            <button class="btn btn-primary w-25" type="submit"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-check-circle-fill" viewBox="0 0 16 16">
+                <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
+              </svg> Confirm</button>
+            <button class="btn btn-secondary w-25" type="reset"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-clockwise" viewBox="0 0 16 16">
+                <path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z"/>
+                <path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466"/>
+              </svg> Reset</button>
+        </div>
+</form>
+{% endblock %}
